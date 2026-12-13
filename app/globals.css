@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Xariiqda midabada (light theme) — warm sand + deep lagoon */
+    --background: 42 38% 97%;
+    --foreground: 176 45% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 176 45% 12%;
+
+    --primary: 174 58% 27%;
+    --primary-foreground: 42 40% 98%;
+
+    --secondary: 176 25% 94%;
+    --secondary-foreground: 176 40% 16%;
+
+    --muted: 176 22% 94%;
+    --muted-foreground: 176 10% 40%;
+
+    --accent: 33 82% 92%;
+    --accent-foreground: 28 45% 22%;
+
+    --destructive: 0 62% 46%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 176 18% 88%;
+    --input: 176 18% 88%;
+    --ring: 174 55% 33%;
+
+    --radius: 1rem;
+
+    --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-display: 'Sora', 'Inter', system-ui, sans-serif;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    /* Qolof yar oo midab leh — subtle warm canvas */
+    background-image:
+      radial-gradient(1200px 500px at 50% -15%, rgba(33, 154, 133, 0.1), transparent 65%),
+      radial-gradient(900px 420px at 100% 0%, rgba(217, 162, 92, 0.12), transparent 60%);
+    background-attachment: fixed;
+    min-height: 100dvh;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Jooji animation-ka haddii qofka uu doorbidayo (accessibility) */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
+  /* Focus-visible ring oo cad (WCAG AA) */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  ::selection {
+    background-color: rgba(33, 154, 133, 0.22);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Safe area for iPhone (PWA standalone mode) */
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Task-ka oo la dhammeeyay: strike-through animated */
+  .task-title-done {
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+    text-decoration-color: rgba(33, 154, 133, 0.55);
+  }
+}

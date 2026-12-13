@@ -1,0 +1,50 @@
+{
+  "name": "LifeOS Somali — Qorshe, Biyo & Xasuusinno",
+  "short_name": "LifeOS",
+  "description": "Qorshaha maalinta, biyo cabista iyo xasuusinno jilicsan — loogu talagalay Soomaalida iyo Bariga Afrika. Daily planner, water tracker and gentle reminders.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "lang": "so",
+  "dir": "ltr",
+  "background_color": "#FBFAF6",
+  "theme_color": "#146258",
+  "categories": ["productivity", "health", "lifestyle"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Maanta / Today",
+      "short_name": "Maanta",
+      "url": "/",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Xasuusinno / Reminders",
+      "short_name": "Xasuusinno",
+      "url": "/settings",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
