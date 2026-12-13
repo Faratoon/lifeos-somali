@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useEffect, useState } from 'react';
 import { Bell, BellOff, BellRing, Check, ClipboardList, Droplets, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -26,16 +26,26 @@ const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
  */
 export function ReminderSettings() {
   const { t, lang } = useI18n();
-  const { settings, updateWater, updatePlanner } = useSettings();
+  const { settings, ready, updateWater, updatePlanner } = useSettings();
   const { support, permission, request } = useNotificationPermission();
 
   const water = settings.reminders.water;
   const planner = settings.reminders.planner;
 
-  const nextWaterTime = useMemo(
-    () => getNextWaterReminderTime(settings),
-    [settings],
-  );
+  /**
+   * Waqtiga xasuusinta xigta waa mid ku xiran saacadda — sidaas darteed
+   * waxaa lagu xisaabiyaa client-ka kaliya (useEffect), si aan hydration
+   * mismatch u dhicin (server-rendered page vs client time).
+   */
+  const [nextWaterTime, setNextWaterTime] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!ready) return;
+    const update = () => setNextWaterTime(getNextWaterReminderTime(settings));
+    update();
+    const interval = window.setInterval(update, 60_000);
+    return () => window.clearInterval(interval);
+  }, [ready, settings]);
 
   const hourLabel = (hour: number) => {
     if (hour === 24) return lang === 'so' ? '24:00' : '12:00 AM';

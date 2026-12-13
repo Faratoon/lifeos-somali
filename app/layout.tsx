@@ -2,7 +2,10 @@ import type { Metadata, Viewport } from 'next';
 import { Providers } from '@/app/providers';
 import './globals.css';
 
+const SITE_URL = 'https://lifeos-somali-yasins-projects-d034f656.vercel.app';
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'LifeOS Somali — Maalin wanaagsan, nolol wanaagsan',
     template: '%s · LifeOS Somali',
@@ -24,11 +27,44 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: '/icons/apple-touch-icon.png', sizes: '180x180' }],
   },
+  keywords: [
+    'LifeOS',
+    'Somali',
+    'planner',
+    'water tracker',
+    'reminders',
+    'PWA',
+    'Soomaali',
+    'qorshe',
+    'biyo',
+    'xasuusinno',
+    'East Africa',
+  ],
+  authors: [{ name: 'Faratoon', url: 'https://github.com/Faratoon' }],
+  creator: 'Faratoon',
+  alternates: { canonical: '/' },
   openGraph: {
-    title: 'LifeOS Somali',
-    description: 'Qorshe, biyo, iyo xasuusinno — maalin kasta.',
+    title: 'LifeOS Somali — Qorshe, Biyo & Xasuusinno',
+    description:
+      'Qorshaha maalinta, biyo cabista iyo xasuusinno jilicsan — loogu talagalay Soomaalida iyo Bariga Afrika.',
+    url: SITE_URL,
+    siteName: 'LifeOS Somali',
     type: 'website',
     locale: 'so_SO',
+    images: [
+      {
+        url: '/og.png',
+        width: 1200,
+        height: 630,
+        alt: 'LifeOS Somali — Qorshe, Biyo, Xasuusinno',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'LifeOS Somali',
+    description: 'Qorshe, biyo iyo xasuusinno — maalin kasta.',
+    images: ['/og.png'],
   },
 };
 
